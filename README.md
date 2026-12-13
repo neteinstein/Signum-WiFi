@@ -133,7 +133,7 @@ Signum Wi-Fi works within Android's privacy rules. What they rule out, and what 
   the internet ping still runs.
 
 In English. No account and no server: nothing is collected, and the only traffic is the ping, the device discovery and, if you use
-it, the login to your own router; the last two never leave your network ([privacy policy](https://www.pedrovicente.pt/privacy/wifi-doctor)).
+it, the login to your own router; the last two never leave your network ([privacy policy](https://www.pedrovicente.pt/privacy/signum-wifi)).
 
 ## Build
 

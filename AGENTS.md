@@ -167,16 +167,17 @@ Dependency rules (enforced by module dependencies, keep them that way):
 ## Privacy policy
 
 The privacy policy is published on pedrovicente.pt, with the author's other apps:
-**https://www.pedrovicente.pt/privacy/wifi-doctor**. Its source is
-`src/content/pages/privacy/wifi-doctor.mdx` in
+**https://www.pedrovicente.pt/privacy/signum-wifi**. Its source is
+`src/content/pages/privacy/signum-wifi.mdx` in
 [neteinstein/neteinstein.org](https://github.com/neteinstein/neteinstein.org) (follow that repo's
 CLAUDE.md); `store-listing/privacy-policy/en-US.md` here is a copy. The Play Console and the store
-listing link to that URL. There is no GitHub Pages copy: do not add one.
+listing link to that URL. The app's earlier URL, `/privacy/wifi-doctor`, redirects to it (a `redirects`
+entry in that repo's `astro.config.mjs`): keep the redirect. There is no GitHub Pages copy: do not add one.
 
 - **Whenever a change alters anything the policy describes, update the policy on pedrovicente.pt in
   the same piece of work.** That includes a permission added or removed (manifest or a library's),
   any new network traffic or destination, data stored or backed up, a new SDK, and a feature that
-  reads, keeps or sends data. Open a PR in neteinstein/neteinstein.org that edits `wifi-doctor.mdx`
+  reads, keeps or sends data. Open a PR in neteinstein/neteinstein.org that edits `signum-wifi.mdx`
   and bumps its *Last updated* date, update `store-listing/privacy-policy/en-US.md` here to match,
   and link the two PRs. Do not merge an app change that the published policy contradicts.
 - Keep the Play Data safety answers in `CI_CD.md` in line with the policy, and tell the user when

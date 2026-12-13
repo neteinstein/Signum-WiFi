@@ -69,7 +69,7 @@ On every push to `main`:
 ### Privacy policy
 
 No workflow: the policy is published on the author's site with the other apps' policies, at
-https://www.pedrovicente.pt/privacy/wifi-doctor (the page `src/content/pages/privacy/wifi-doctor.mdx`
+https://www.pedrovicente.pt/privacy/signum-wifi (the page `src/content/pages/privacy/signum-wifi.mdx`
 in [neteinstein/neteinstein.org](https://github.com/neteinstein/neteinstein.org), deployed by that
 repository). Google Play requires a privacy policy for apps that request location; that URL goes into
 the Play Console (*App content → Privacy policy*) and the store listing.

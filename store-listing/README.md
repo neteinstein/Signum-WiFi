@@ -44,7 +44,7 @@ because the dashed form is 31 characters); the app's own name on the device is t
 "Signum Wi-Fi" (`app_name`), and Play allows the two to differ. The listing is US English
 (analyzer, neighbor, color, meters), unlike the app's British spelling in the README.
 
-The text sticks to what the app does and what the [privacy policy](https://www.pedrovicente.pt/privacy/wifi-doctor) says:
+The text sticks to what the app does and what the [privacy policy](https://www.pedrovicente.pt/privacy/signum-wifi) says:
 no claim of collecting nothing that the policy does not also make, no feature the README does not
 list, no emoji or keyword lists. When a feature or the policy changes, update
 `full_description.txt` in the same PR.
@@ -122,8 +122,8 @@ fine), paste the link, and add it under `video/` with a `video/README.md`, as SM
 ## Privacy policy
 
 The policy is published on the author's site, with the other apps' policies:
-**https://www.pedrovicente.pt/privacy/wifi-doctor** (source:
-`src/content/pages/privacy/wifi-doctor.mdx` in
+**https://www.pedrovicente.pt/privacy/signum-wifi** (source:
+`src/content/pages/privacy/signum-wifi.mdx` in
 [neteinstein/neteinstein.org](https://github.com/neteinstein/neteinstein.org)).
 `privacy-policy/en-US.md` is a copy kept identical to it; there is no GitHub Pages copy (see
 "Privacy policy" in `AGENTS.md`).
@@ -142,7 +142,7 @@ handling updates the published page and `privacy-policy/en-US.md` first (see `AG
   address you are happy to publish (a group or alias rather than a personal inbox), and add it to
   the privacy policy's Contact section in the same change if you want it there too.
 - **Website:** `https://github.com/neteinstein/Signum-WiFi`
-- **Privacy policy URL:** `https://www.pedrovicente.pt/privacy/wifi-doctor`
+- **Privacy policy URL:** `https://www.pedrovicente.pt/privacy/signum-wifi`
 - **Ads:** No, the app contains no ads.
 - **App access:** All functionality is available without special access (see
   [`testing-instructions.md`](testing-instructions.md)).
