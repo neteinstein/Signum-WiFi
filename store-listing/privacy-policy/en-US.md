@@ -1,6 +1,6 @@
 <!--
-  Copy of the published policy: https://www.pedrovicente.pt/privacy/wifi-doctor
-  The live page is src/content/pages/privacy/wifi-doctor.mdx in neteinstein/neteinstein.org.
+  Copy of the published policy: https://www.pedrovicente.pt/privacy/signum-wifi
+  The live page is src/content/pages/privacy/signum-wifi.mdx in neteinstein/neteinstein.org.
   Keep the two identical (see "Privacy policy" in AGENTS.md).
 -->
 
@@ -190,7 +190,7 @@ The app is not directed at children and collects no personal information from an
 
 ## Changes and contact
 
-This policy is published at https://www.pedrovicente.pt/privacy/wifi-doctor.
+This policy is published at https://www.pedrovicente.pt/privacy/signum-wifi.
 If it changes, the new version will be published at the same address with a new date. The app's
-source code is public on [GitHub](https://github.com/neteinstein/WiFi-Doctor).
+source code is public on [GitHub](https://github.com/neteinstein/Signum-WiFi).
 Questions: email [play-store-neteinstein@googlegroups.com](mailto:play-store-neteinstein@googlegroups.com).

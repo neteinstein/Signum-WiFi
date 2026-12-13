@@ -7,18 +7,18 @@
 **See who shares your Wi-Fi channels, what is connected to your network, and where your router is.**
 
 [![Get it on Google Play](https://img.shields.io/badge/Google%20Play-Get%20it-414141?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=org.neteinstein.wifidoctor)
-[![PR Checks](https://github.com/neteinstein/WiFi-Doctor/actions/workflows/pr.yml/badge.svg)](https://github.com/neteinstein/WiFi-Doctor/actions/workflows/pr.yml)
+[![PR Checks](https://github.com/neteinstein/Signum-WiFi/actions/workflows/pr.yml/badge.svg)](https://github.com/neteinstein/Signum-WiFi/actions/workflows/pr.yml)
 ![Android 12L+](https://img.shields.io/badge/Android-12L%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin 2.5](https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack-Compose-4285F4?logo=jetpackcompose&logoColor=white)
 ![Wi-Fi 2.4 · 5 · 6 GHz](https://img.shields.io/badge/Wi--Fi-2.4%20%C2%B7%205%20%C2%B7%206%20GHz-006A60)
 ![No data collected](https://img.shields.io/badge/no%20data-collected-14B8A6)
 
-<a href="https://github.com/neteinstein/WiFi-Doctor/raw/main/docs/video/wifi-doctor.mp4">
-  <img src="docs/video/wifi-doctor.webp" width="860" alt="Signum Wi-Fi in 21 seconds: in the spectrum chart, Home, Vodafone-7F21 and MEO-WiFi pile up on channel 6; the dashboard with 13 networks nearby; tapping Move Home to channel 1 opens My Wi-Fi, and the chart previews the move as a dashed ghost hill on channel 1; the devices on your network appear one by one; the signal tracker following the router and a pair of earbuds; no account, no ads, nothing collected">
+<a href="https://github.com/neteinstein/Signum-WiFi/raw/main/docs/video/signum-wifi.mp4">
+  <img src="docs/video/signum-wifi.webp" width="860" alt="Signum Wi-Fi in 21 seconds: in the spectrum chart, Home, Vodafone-7F21 and MEO-WiFi pile up on channel 6; the dashboard with 13 networks nearby; tapping Move Home to channel 1 opens My Wi-Fi, and the chart previews the move as a dashed ghost hill on channel 1; the devices on your network appear one by one; the signal tracker following the router and a pair of earbuds; no account, no ads, nothing collected">
 </a>
 
-<sub>▶ <a href="https://github.com/neteinstein/WiFi-Doctor/raw/main/docs/video/wifi-doctor.mp4">Watch with sound</a> · 21 seconds · made with <a href="https://github.com/latent-spaces/brag">/brag</a></sub>
+<sub>▶ <a href="https://github.com/neteinstein/Signum-WiFi/raw/main/docs/video/signum-wifi.mp4">Watch with sound</a> · 21 seconds · made with <a href="https://github.com/latent-spaces/brag">/brag</a></sub>
 
 </div>
 
@@ -133,7 +133,7 @@ Signum Wi-Fi works within Android's privacy rules. What they rule out, and what 
   the internet ping still runs.
 
 In English. No account and no server: nothing is collected, and the only traffic is the ping, the device discovery and, if you use
-it, the login to your own router; the last two never leave your network ([privacy policy](https://www.pedrovicente.pt/privacy/wifi-doctor)).
+it, the login to your own router; the last two never leave your network ([privacy policy](https://www.pedrovicente.pt/privacy/signum-wifi)).
 
 ## Build
 
