@@ -3,7 +3,7 @@
     <string name="mynetworks_title">My Wi-Fi</string>
 
     <string name="mynetworks_intro_title">Which networks are yours?</string>
-    <string name="mynetworks_intro_body">WiFi Doctor treats every network as a neighbour whose settings it can\'t change. Tick the ones you control (your router, mesh or hotspot) and it will suggest exactly what to change on them to get the most out of the airwaves.</string>
+    <string name="mynetworks_intro_body">Signum Wi-Fi treats every network as a neighbour whose settings it can\'t change. Tick the ones you control (your router, mesh or hotspot) and it will suggest exactly what to change on them to get the most out of the airwaves.</string>
     <string name="mynetworks_claim_connected">%1$s is mine</string>
 
     <string name="mynetworks_score_unit">/ 100</string>

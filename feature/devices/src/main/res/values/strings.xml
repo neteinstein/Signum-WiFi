@@ -15,7 +15,7 @@
     <string name="devices_not_on_wifi_title">Not on Wi-Fi</string>
     <string name="devices_not_on_wifi_message">Connect to a Wi-Fi network to see the other devices on it.</string>
     <string name="devices_access_title">Allow access to your network</string>
-    <string name="devices_access_body">Android asks before apps contact the devices on your Wi-Fi. WiFi Doctor only uses this to see what is connected: nothing leaves your network or is stored.</string>
+    <string name="devices_access_body">Android asks before apps contact the devices on your Wi-Fi. Signum Wi-Fi only uses this to see what is connected: nothing leaves your network or is stored.</string>
     <string name="devices_allow">Allow</string>
 
     <string name="devices_this_phone">This phone</string>

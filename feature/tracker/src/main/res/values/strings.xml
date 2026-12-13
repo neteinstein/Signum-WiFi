@@ -54,7 +54,7 @@
     <string name="tracker_bt_off_body">Turn Bluetooth on to look for Bluetooth devices.</string>
     <string name="tracker_bt_open_settings">Bluetooth settings</string>
     <string name="tracker_bt_permission_title">Allow Nearby devices</string>
-    <string name="tracker_bt_permission_body">Android asks before apps listen for Bluetooth devices. WiFi Doctor only uses this to show their signal on this screen: nothing is stored or sent.</string>
+    <string name="tracker_bt_permission_body">Android asks before apps listen for Bluetooth devices. Signum Wi-Fi only uses this to show their signal on this screen: nothing is stored or sent.</string>
     <string name="tracker_allow">Allow</string>
     <string name="tracker_bt_unsupported_title">No Bluetooth Low Energy</string>
     <string name="tracker_bt_unsupported_message">This phone has no Bluetooth Low Energy radio, so it cannot hear Bluetooth devices.</string>

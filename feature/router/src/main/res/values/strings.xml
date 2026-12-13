@@ -7,7 +7,7 @@
     <!-- Setup -->
     <string name="router_intro_title">Connect to your router</string>
     <string name="router_intro_body">Log in to your router with its admin password to see what your phone can\'t: every device it knows, how strong each one\'s signal is, how its Wi-Fi is set up and how your internet line is doing.</string>
-    <string name="router_privacy">WiFi Doctor only talks to the router of the Wi-Fi network you are on. Your password stays on this phone and is never sent anywhere else. It is kept in memory until you close the app, unless you ask to remember it: then it is stored encrypted with a key that never leaves this phone, and left out of backups.</string>
+    <string name="router_privacy">Signum Wi-Fi only talks to the router of the Wi-Fi network you are on. Your password stays on this phone and is never sent anywhere else. It is kept in memory until you close the app, unless you ask to remember it: then it is stored encrypted with a key that never leaves this phone, and left out of backups.</string>
     <string name="router_provider">Internet provider</string>
     <string name="router_provider_meo">MEO</string>
     <string name="router_provider_vodafone">Vodafone</string>
@@ -15,8 +15,8 @@
     <string name="router_model">Router</string>
     <string name="router_model_unsupported">Not supported yet</string>
     <string name="router_model_untested">Untested</string>
-    <string name="router_model_untested_body">No one has confirmed this model works yet. WiFi Doctor will try the same login as its siblings.</string>
-    <string name="router_model_unsupported_body">WiFi Doctor can\'t read this router yet.</string>
+    <string name="router_model_untested_body">No one has confirmed this model works yet. Signum Wi-Fi will try the same login as its siblings.</string>
+    <string name="router_model_unsupported_body">Signum Wi-Fi can\'t read this router yet.</string>
     <string name="router_address">Router address</string>
     <string name="router_address_hint">Leave empty for your Wi-Fi\'s router</string>
     <string name="router_address_default">Usually %1$s</string>
@@ -26,8 +26,8 @@
     <string name="router_show_password">Show password</string>
     <string name="router_hide_password">Hide password</string>
     <string name="router_remember">Remember this login</string>
-    <string name="router_remember_body">Stored encrypted on this phone. WiFi Doctor then logs in by itself, but only on this Wi-Fi network.</string>
-    <string name="router_cleartext_maybe_warning">Depending on its firmware, this router\'s login may travel unencrypted over your Wi-Fi, exactly as it does from the router\'s own web page; once connected, WiFi Doctor shows which. Only connect on a Wi-Fi network you trust.</string>
+    <string name="router_remember_body">Stored encrypted on this phone. Signum Wi-Fi then logs in by itself, but only on this Wi-Fi network.</string>
+    <string name="router_cleartext_maybe_warning">Depending on its firmware, this router\'s login may travel unencrypted over your Wi-Fi, exactly as it does from the router\'s own web page; once connected, Signum Wi-Fi shows which. Only connect on a Wi-Fi network you trust.</string>
     <string name="router_cleartext_warning">This router\'s login travels unencrypted over your Wi-Fi, exactly as it does from the router\'s own web page. Only connect on a Wi-Fi network you trust.</string>
     <string name="router_connect">Connect</string>
     <string name="router_connecting">Connecting…</string>
@@ -35,17 +35,17 @@
 
     <!-- Errors -->
     <string name="router_error_not_on_wifi_title">Not on Wi-Fi</string>
-    <string name="router_error_not_on_wifi_body">Connect to your home Wi-Fi: WiFi Doctor only talks to the router of the network you are on.</string>
+    <string name="router_error_not_on_wifi_body">Connect to your home Wi-Fi: Signum Wi-Fi only talks to the router of the network you are on.</string>
     <string name="router_error_local_network_title">Allow access to your network</string>
     <string name="router_error_local_network_body">Android asks before an app can reach devices on your Wi-Fi, your router included.</string>
     <string name="router_error_outside_title">Not on this network</string>
-    <string name="router_error_outside_body">That address is not on your Wi-Fi network. For your safety, WiFi Doctor only sends your login to your own network. Leave the address empty to use your Wi-Fi\'s router.</string>
+    <string name="router_error_outside_body">That address is not on your Wi-Fi network. For your safety, Signum Wi-Fi only sends your login to your own network. Leave the address empty to use your Wi-Fi\'s router.</string>
     <string name="router_error_unreachable_title">The router didn\'t answer</string>
     <string name="router_error_unreachable_body">Nothing answered at that address. Check that you picked the right router and that you are on its Wi-Fi, not a mesh point or extender with its own network.</string>
     <string name="router_error_firmware_title">Unexpected answer</string>
     <string name="router_error_firmware_body">Something answered, but not the way this model does. It may be another model, or an update changed the router\'s login.</string>
     <string name="router_error_model_title">Not supported yet</string>
-    <string name="router_error_model_body">WiFi Doctor can\'t read this router yet.</string>
+    <string name="router_error_model_body">Signum Wi-Fi can\'t read this router yet.</string>
     <string name="router_error_credentials_title">Wrong username or password</string>
     <string name="router_error_credentials_body">The router refused the login. Most routers lock logins for a while after a few wrong tries, so check the label before trying again.</string>
     <string name="router_error_locked_title">Logins locked</string>
@@ -53,7 +53,7 @@
     <string name="router_error_sessions_title">Someone else is logged in</string>
     <string name="router_error_sessions_body">The router allows one admin at a time. Log out of the router\'s web page (or wait a few minutes), then try again.</string>
     <string name="router_error_network_changed_title">You changed networks</string>
-    <string name="router_error_network_changed_body">Your phone joined another Wi-Fi connection, so WiFi Doctor logged out instead of sending your login there. Connect again when you are back.</string>
+    <string name="router_error_network_changed_body">Your phone joined another Wi-Fi connection, so Signum Wi-Fi logged out instead of sending your login there. Connect again when you are back.</string>
     <string name="router_error_certificate_title">The router\'s certificate changed</string>
     <string name="router_error_certificate_body">The router presented another security certificate than last time. That happens after a reset or some updates, but could also mean it isn\'t your router. If you reset or updated it, forget the saved login and connect again.</string>
     <string name="router_forget_login">Forget saved login</string>

@@ -1,4 +1,4 @@
-# /brag plan — WiFi Doctor
+# /brag plan — Signum Wi-Fi
 
 **What it is:** an Android Wi-Fi analyser that shows which channels every network around you occupies on 2.4, 5 and 6 GHz, and what to change on *your own* router to make it faster. It also lists the devices on your network and walks you to an access point or a Bluetooth device by its signal.
 
@@ -29,7 +29,7 @@
 | # | Time | Scene | On screen | Readable text (words → hold) |
 |---|---|---|---|---|
 | 1 | 0.0–3.0 | **Hook** | Full-width 2.4 GHz spectrum: hills grow in on 8th notes; Home, Vodafone-7F21 and MEO-WiFi stack on channel 6; a "Ch 6 · Moderate" chip lands. | "Your Wi-Fi is sharing channel 6." (6 → 1.8 s; on screen 0.6–3.0) |
-| 2 | 3.0–5.0 | **Reveal** | Drop. Icon springs in, "WiFi Doctor", "Wi-Fi analyser for Android", band chips 2.4 · 5 · 6 GHz. A phone rises on the right with the real dashboard ("13 networks nearby"), gently scrolling. | "Wi-Fi analyser for Android" (4 → 1.2 s; 3.5–5.0) |
+| 2 | 3.0–5.0 | **Reveal** | Drop. Icon springs in, "Signum Wi-Fi", "Wi-Fi analyser for Android", band chips 2.4 · 5 · 6 GHz. A phone rises on the right with the real dashboard ("13 networks nearby"), gently scrolling. | "Wi-Fi analyser for Android" (4 → 1.2 s; 3.5–5.0) |
 | 3 | 5.0–9.0 | **The fix** | Phone scrolls to My Wi-Fi, taps "Move Home to channel 1", navigates to the real My Wi-Fi screen. Left: caption + the rebuilt spectrum with the app's suggested-move overlay: a dashed ghost hill marching onto channel 1, with the arrow and the best-channel star. | "It tells you what to change on your router." (9 → 2.7 s; 5.4–9.0) |
 | 4 | 9.0–13.0 | **Devices** | Phone (left) on the real devices screen; the nine device rows drop in one by one on 16th notes. Right: caption. | "See every device on your Wi-Fi." (6 → 1.8 s) + "With its name, maker and type." (6 → 1.8 s) |
 | 5 | 13.0–17.0 | **Signal tracker** | Two phones: the tracker on the router "Home" (about 6.4 m away, signal history drawing in) and on "Ana's Buds2 Pro" ("Right here"). Soft radar rings pulse behind them. | "Follow the signal to your router. Or your earbuds." (9 → 2.7 s) |

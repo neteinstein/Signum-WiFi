@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--
-  Play Store graphics for WiFi Doctor: icon, feature graphic, phone and tablet screenshots.
+  Play Store graphics for Signum Wi-Fi: icon, feature graphic, phone and tablet screenshots.
   render.js opens this page once per asset and calls window.renderAsset(kind, index).
 
   The app screens are the real Roborazzi goldens (feature/*/src/test/screenshots/*.png), cropped here
@@ -188,7 +188,7 @@ function renderShot(i, layout) {
       `<div class="copy" style="left:110px;width:${copyW}px;top:50%;transform:translateY(-50%)">${eyebrow(s.eye, s.color, 22)}
         <div class="headline" style="font-size:${s.tab ? 76 : 92}px;margin-top:32px">${s.head}</div>
         <div class="sub" style="font-size:${s.tab ? 32 : 36}px;margin-top:28px">${s.sub}</div>
-        <div style="margin-top:48px;display:flex;align-items:center;gap:18px;font-size:28px;font-weight:700">${appIcon(64)}WiFi Doctor</div></div>` +
+        <div style="margin-top:48px;display:flex;align-items:center;gap:18px;font-size:28px;font-weight:700">${appIcon(64)}Signum Wi-Fi</div></div>` +
       (s.tab ? tablet(s.tab, { x: 720, y: 150, scale: 1.0 })
              : phone(s.shot, { x: 1000, y: 70, scale: 0.997 })) + floatsHtml(s.floats, "tablet");
   }
@@ -231,7 +231,7 @@ function renderFeature() {
   stage.style.cssText = `width:${W}px;height:${H}px`;
   stage.innerHTML = background(W, H, ["#14B8A6", "#4A2380"]) +
     `<div class="copy" style="left:64px;top:92px;width:480px">
-      <div style="display:flex;align-items:center;gap:22px">${appIcon(96)}<div class="headline" style="font-size:58px">WiFi Doctor</div></div>
+      <div style="display:flex;align-items:center;gap:22px">${appIcon(96)}<div class="headline" style="font-size:58px">Signum Wi-Fi</div></div>
       <div class="headline" style="font-size:40px;margin-top:30px;line-height:1.12">See who shares <em>your Wi-Fi channels</em></div>
       <div class="sub" style="font-size:21px;margin-top:18px">Spectrum on 2.4, 5 and 6 GHz, tips for your router, devices on your network.</div>
     </div>` +

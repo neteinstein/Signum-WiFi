@@ -197,7 +197,7 @@ internal class RouterHttpClient(
         /** Generous for a page of client lists, small enough that a misbehaving device cannot exhaust memory. */
         const val DEFAULT_MAX_RESPONSE_BYTES = 4 * 1_024 * 1_024
         const val FORM_CONTENT_TYPE = "application/x-www-form-urlencoded"
-        private const val USER_AGENT = "Mozilla/5.0 (Linux; Android) WiFiDoctor"
+        private const val USER_AGENT = "Mozilla/5.0 (Linux; Android) SignumWiFi"
 
         /** `application/x-www-form-urlencoded`, as browsers and Python's `urlencode` write it (spaces as `+`). */
         fun formEncode(value: String): String = URLEncoder.encode(value, "UTF-8")

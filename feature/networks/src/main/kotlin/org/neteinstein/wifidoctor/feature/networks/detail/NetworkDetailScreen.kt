@@ -225,7 +225,7 @@ private fun DetailContent(
     }
 }
 
-/** Whether the user controls this network: only then does WiFi Doctor suggest changing its settings. */
+/** Whether the user controls this network: only then does Signum Wi-Fi suggest changing its settings. */
 @Composable
 private fun OwnershipCard(isOwned: Boolean, onOwnedChange: (Boolean) -> Unit) {
     val container by animateColorAsState(

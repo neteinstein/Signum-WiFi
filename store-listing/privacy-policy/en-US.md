@@ -4,11 +4,11 @@
   Keep the two identical (see "Privacy policy" in AGENTS.md).
 -->
 
-# WiFi Doctor privacy policy
+# Signum Wi-Fi privacy policy
 
-_Last updated: 10 December 2026_
+_Last updated: 13 December 2026_
 
-WiFi Doctor ("the app") is an open-source Android app that scans the Wi-Fi networks around you and
+Signum Wi-Fi ("the app") is an open-source Android app that scans the Wi-Fi networks around you and
 shows which radio frequencies they occupy. This policy explains what the app does with data. In
 short: **it collects nothing. The only traffic it sends is a ping that carries no data, to measure
 how fast your connection answers; when you open the list of devices on your network, a few standard
@@ -96,7 +96,7 @@ third-party SDKs that collect data.
 The dashboard offers two buttons to run a fuller test elsewhere: one opens the Speedtest app by
 Ookla, or [speedtest.net](https://www.speedtest.net) if that app is not installed, and the other
 opens [Waveform's bufferbloat test](https://www.waveform.com/tools/bufferbloat) in your browser.
-WiFi Doctor passes nothing to them. Those tests run in those apps and sites, under their own privacy
+Signum Wi-Fi passes nothing to them. Those tests run in those apps and sites, under their own privacy
 policies. The app only checks whether the Speedtest app is installed, to decide which of the two to
 open.
 
