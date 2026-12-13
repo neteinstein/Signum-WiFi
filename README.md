@@ -14,11 +14,11 @@
 ![Wi-Fi 2.4 · 5 · 6 GHz](https://img.shields.io/badge/Wi--Fi-2.4%20%C2%B7%205%20%C2%B7%206%20GHz-006A60)
 ![No data collected](https://img.shields.io/badge/no%20data-collected-14B8A6)
 
-<a href="https://github.com/neteinstein/WiFi-Doctor/raw/main/docs/video/wifi-doctor.mp4">
-  <img src="docs/video/wifi-doctor.webp" width="860" alt="Signum Wi-Fi in 21 seconds: in the spectrum chart, Home, Vodafone-7F21 and MEO-WiFi pile up on channel 6; the dashboard with 13 networks nearby; tapping Move Home to channel 1 opens My Wi-Fi, and the chart previews the move as a dashed ghost hill on channel 1; the devices on your network appear one by one; the signal tracker following the router and a pair of earbuds; no account, no ads, nothing collected">
+<a href="https://github.com/neteinstein/WiFi-Doctor/raw/main/docs/video/signum-wifi.mp4">
+  <img src="docs/video/signum-wifi.webp" width="860" alt="Signum Wi-Fi in 21 seconds: in the spectrum chart, Home, Vodafone-7F21 and MEO-WiFi pile up on channel 6; the dashboard with 13 networks nearby; tapping Move Home to channel 1 opens My Wi-Fi, and the chart previews the move as a dashed ghost hill on channel 1; the devices on your network appear one by one; the signal tracker following the router and a pair of earbuds; no account, no ads, nothing collected">
 </a>
 
-<sub>▶ <a href="https://github.com/neteinstein/WiFi-Doctor/raw/main/docs/video/wifi-doctor.mp4">Watch with sound</a> · 21 seconds · made with <a href="https://github.com/latent-spaces/brag">/brag</a></sub>
+<sub>▶ <a href="https://github.com/neteinstein/WiFi-Doctor/raw/main/docs/video/signum-wifi.mp4">Watch with sound</a> · 21 seconds · made with <a href="https://github.com/latent-spaces/brag">/brag</a></sub>
 
 </div>
 
