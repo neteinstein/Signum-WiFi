@@ -1,1 +1,1 @@
-WiFi analyzer & network scanner: find a quieter channel, see who's connected.
+Wi-Fi analyzer & network improver: find a quieter channel, see who's connected.

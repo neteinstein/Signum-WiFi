@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI agents and humans working on **WiFi Doctor**, an Android app that scans nearby Wi-Fi
+Guidance for AI agents and humans working on **Signum Wi-Fi**, an Android app that scans nearby Wi-Fi
 networks and shows which frequencies each one occupies on 2.4, 5 and 6 GHz.
 
 Read this file before changing code. CI (`CI_CD.md`) enforces most of it; the rest is review policy.

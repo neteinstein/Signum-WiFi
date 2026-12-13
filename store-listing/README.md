@@ -33,14 +33,15 @@ language.
 
 | Play Console field | File | Limit | Current length |
 |---|---|---|---|
-| App name | `text/en-US/title.txt` | 30 chars | 27 |
+| App name | `text/en-US/title.txt` | 30 chars | 30 |
 | Short description | `text/en-US/short_description.txt` | 80 chars | 80 |
-| Full description | `text/en-US/full_description.txt` | 4000 chars | 3669 |
-| What's new (this release) | `text/en-US/release_notes.txt` | 500 chars | 381 |
+| Full description | `text/en-US/full_description.txt` | 4000 chars | 3991 |
+| What's new (this release) | `text/en-US/release_notes.txt` | 500 chars | 487 |
 
 Paste each file's contents verbatim into the matching field. The store title is
-**"WiFi Doctor: Wi-Fi Analyzer"**, which says what the app is; the app's own name on the device
-stays "WiFi Doctor" (`app_name`), and Play allows the two to differ. The listing is US English
+**"Signum Wi-Fi: Network Improver"** (the brand "Signum Wi-Fi - Network Improver", with a colon
+because the dashed form is 31 characters); the app's own name on the device is the shorter
+"Signum Wi-Fi" (`app_name`), and Play allows the two to differ. The listing is US English
 (analyzer, neighbor, color, meters), unlike the app's British spelling in the README.
 
 The text sticks to what the app does and what the [privacy policy](https://www.pedrovicente.pt/privacy/wifi-doctor) says:
@@ -115,7 +116,7 @@ follow the app the same way the README images do (`scripts/readme-screenshots.py
 
 There is no promo or navigation video yet. The **Video** field of the main listing is optional and
 takes a YouTube URL, and App access needs no video (nothing is behind a login), and no permission
-WiFi Doctor uses needs a declaration video. If you record one, upload it to YouTube (unlisted is
+Signum Wi-Fi uses needs a declaration video. If you record one, upload it to YouTube (unlisted is
 fine), paste the link, and add it under `video/` with a `video/README.md`, as SMS Toolbox does.
 
 ## Privacy policy
@@ -157,7 +158,7 @@ handling updates the published page and `privacy-policy/en-US.md` first (see `AG
 
 ## Permissions and declarations
 
-No permission WiFi Doctor requests needs a Play **Permissions declaration form**:
+No permission Signum Wi-Fi requests needs a Play **Permissions declaration form**:
 
 - `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` are foreground only (no
   `ACCESS_BACKGROUND_LOCATION`), which Play does not review. Android needs them for Wi-Fi scan

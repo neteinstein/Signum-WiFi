@@ -35,7 +35,7 @@ With "No", Play skips the data-type and security-practice questions and the list
 | Remembered router login (only if "Remember this login" is ticked) | No | Stored on the device, encrypted (AES-GCM) with an Android Keystore key, in its own DataStore file (`router_login`) that is excluded from cloud backup and device transfer. Deleted, with its key, by "Forget saved login". |
 | Bluetooth devices nearby (name, address, maker ID, signal) | No | The app only listens to BLE advertisements; it never connects or pairs, and keeps what it hears in memory while the tab is open. |
 | Wi-Fi RTT ranging | No | Timing frames between the phone and the access point, handled by Android; the distance stays on screen. |
-| Speedtest / bufferbloat buttons | No | They open another app or a web page at the user's request; WiFi Doctor passes nothing to them. Those services' own policies apply. |
+| Speedtest / bufferbloat buttons | No | They open another app or a web page at the user's request; Signum Wi-Fi passes nothing to them. Those services' own policies apply. |
 | Crash reports, analytics, ads | No | The app contains no analytics, advertising, crash reporting or other data-collecting SDK. |
 
 **Android backup.** `data_extraction_rules.xml` lets Android back up the settings file

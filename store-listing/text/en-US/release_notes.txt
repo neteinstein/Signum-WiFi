@@ -1,4 +1,4 @@
-First release of WiFi Doctor:
+First release of Signum Wi-Fi:
 • Spectrum dashboard for 2.4, 5 and 6 GHz, with channel congestion and the best channel
 • My Wi-Fi: suggestions for the networks you control
 • Networks list and detail

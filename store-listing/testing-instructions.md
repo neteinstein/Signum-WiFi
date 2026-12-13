@@ -12,7 +12,7 @@ Play Console asks whether any part of the app is restricted (login, membership, 
 has no account, no login and no paid tier. A reviewer needs only a device with Wi-Fi and the
 Location setting on. If Play asks for a note anyway, use something like:
 
-> No login is required. On first launch WiFi Doctor asks for precise location, because Android only
+> No login is required. On first launch Signum Wi-Fi asks for precise location, because Android only
 > gives Wi-Fi scan results to apps with it; the app never reads the location. Keep the phone's
 > Location setting on. The dashboard then shows the networks around you. "Devices on your network"
 > and the router ping ask for Nearby devices / local network access on Android 17 and later. The

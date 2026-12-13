@@ -42,7 +42,7 @@
     <string name="interference_not_connected_message">Connect to your Wi-Fi network first: the check watches your own link for 20 seconds.</string>
     <string name="interference_try_again">Try again</string>
     <string name="interference_intro_title">Is something else on your channel?</string>
-    <string name="interference_intro_body">Phones can\'t see microwaves, baby monitors or Bluetooth directly. Instead, WiFi Doctor watches your link for 20 seconds and looks for their traces: a busy channel that the visible networks don\'t explain, a link slower than the signal allows, and a signal that wobbles or drops.</string>
+    <string name="interference_intro_body">Phones can\'t see microwaves, baby monitors or Bluetooth directly. Instead, Signum Wi-Fi watches your link for 20 seconds and looks for their traces: a busy channel that the visible networks don\'t explain, a link slower than the signal allows, and a signal that wobbles or drops.</string>
     <string name="interference_checking">Watching your link…</string>
     <string name="interference_start">Start the check</string>
     <string name="interference_again">Check again</string>
@@ -69,7 +69,7 @@
         <item quantity="other">The signal fell sharply %1$d times in 20 seconds, which bursts of noise can cause.</item>
     </plurals>
     <string name="interference_appliance_title">Appliance test</string>
-    <string name="interference_appliance_body">Switch on the suspect (microwave with a cup of water, baby monitor, wireless camera…), keep the phone where it was and start the test. WiFi Doctor compares the link with the first check.</string>
+    <string name="interference_appliance_body">Switch on the suspect (microwave with a cup of water, baby monitor, wireless camera…), keep the phone where it was and start the test. Signum Wi-Fi compares the link with the first check.</string>
     <string name="interference_appliance_running">Testing with the appliance on…</string>
     <string name="interference_appliance_start">Test an appliance</string>
     <string name="interference_appliance_again">Test another appliance</string>

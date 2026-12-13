@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The /brag soundtrack for WiFi Doctor: 120 BPM, A major, drums + bass + pad + plucks + in-key effects.
+"""The /brag soundtrack for Signum Wi-Fi: 120 BPM, A major, drums + bass + pad + plucks + in-key effects.
 
 Everything sits on one beat grid counted from the first frame: bars start at 1.0, 3.0, 5.0 ... seconds
 (0-1 s is a two-beat pickup), so the reveal at 3.0 s and the scene cuts land on beats.

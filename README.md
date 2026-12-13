@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/icon.svg" width="128" height="128" alt="WiFi Doctor icon">
+<img src="docs/icon.svg" width="128" height="128" alt="Signum Wi-Fi icon">
 
-# WiFi Doctor
+# Signum Wi-Fi - Network Improver
 
 **See who shares your Wi-Fi channels, what is connected to your network, and where your router is.**
 
@@ -15,7 +15,7 @@
 ![No data collected](https://img.shields.io/badge/no%20data-collected-14B8A6)
 
 <a href="https://github.com/neteinstein/WiFi-Doctor/raw/main/docs/video/wifi-doctor.mp4">
-  <img src="docs/video/wifi-doctor.webp" width="860" alt="WiFi Doctor in 21 seconds: in the spectrum chart, Home, Vodafone-7F21 and MEO-WiFi pile up on channel 6; the dashboard with 13 networks nearby; tapping Move Home to channel 1 opens My Wi-Fi, and the chart previews the move as a dashed ghost hill on channel 1; the devices on your network appear one by one; the signal tracker following the router and a pair of earbuds; no account, no ads, nothing collected">
+  <img src="docs/video/wifi-doctor.webp" width="860" alt="Signum Wi-Fi in 21 seconds: in the spectrum chart, Home, Vodafone-7F21 and MEO-WiFi pile up on channel 6; the dashboard with 13 networks nearby; tapping Move Home to channel 1 opens My Wi-Fi, and the chart previews the move as a dashed ghost hill on channel 1; the devices on your network appear one by one; the signal tracker following the router and a pair of earbuds; no account, no ads, nothing collected">
 </a>
 
 <sub>▶ <a href="https://github.com/neteinstein/WiFi-Doctor/raw/main/docs/video/wifi-doctor.mp4">Watch with sound</a> · 21 seconds · made with <a href="https://github.com/latent-spaces/brag">/brag</a></sub>
@@ -35,7 +35,7 @@ backgrounds, frosted cards, animated gauges and charts, and a light and a dark t
 **Get it on [Google Play](https://play.google.com/store/apps/details?id=org.neteinstein.wifidoctor)**, or build it from source (below).
 
 <p align="center">
-  <img src="docs/images/dashboard_tablet_light.webp" width="860" alt="WiFi Doctor on a tablet: networks nearby, the connected network, the live ping to the router and the internet, and the 5 GHz spectrum with each access point drawn over the channels it occupies">
+  <img src="docs/images/dashboard_tablet_light.webp" width="860" alt="Signum Wi-Fi on a tablet: networks nearby, the connected network, the live ping to the router and the internet, and the 5 GHz spectrum with each access point drawn over the channels it occupies">
 </p>
 
 <p>
@@ -110,7 +110,7 @@ backgrounds, frosted cards, animated gauges and charts, and a light and a dark t
 
 ### What Android does not let apps do
 
-WiFi Doctor works within Android's privacy rules. What they rule out, and what stands in:
+Signum Wi-Fi works within Android's privacy rules. What they rule out, and what stands in:
 
 - **Wi-Fi scans are throttled** to 4 every 2 minutes while the app is open. The tracker gets a
   reading every second from the network you are connected to; for any other access point, about

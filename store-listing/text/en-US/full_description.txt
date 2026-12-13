@@ -1,4 +1,4 @@
-WiFi Doctor is a Wi-Fi analyzer and network scanner for Android. See which channels every WiFi network around you uses on 2.4, 5 and 6 GHz, find the best Wi-Fi channel for your router, measure signal strength and SNR, map coverage on your floor plan, check for interference, see which devices are connected to your network, and test ping. No account, no ads, and nothing collected.
+Signum Wi-Fi is a Wi-Fi analyzer and network scanner for Android. See which channels every WiFi network around you uses on 2.4, 5 and 6 GHz, find the best Wi-Fi channel for your router, measure signal strength and SNR, map coverage on your floor plan, check for interference, see which devices are connected to your network, and test ping. No account, no ads, and nothing collected.
 
 SPECTRUM DASHBOARD: WI-FI CHANNEL ANALYZER
 • Congestion gauges for 2.4, 5 and 6 GHz (Wi-Fi 6E), so you see at a glance how busy each band is
@@ -47,7 +47,7 @@ PRIVATE BY DESIGN
 • Open source: github.com/neteinstein/WiFi-Doctor
 
 PERMISSIONS, EXPLAINED
-Precise location: Android only gives Wi-Fi scan results to apps allowed precise location, with the Location setting on. WiFi Doctor never reads your location. Nearby devices: asked only when you use them, to reach devices on your network and your router (Android 17 and later), to measure the distance to an access point, and to list Bluetooth devices.
+Precise location: Android only gives Wi-Fi scan results to apps allowed precise location, with the Location setting on. Signum Wi-Fi never reads your location. Nearby devices: asked only when you use them, to reach devices on your network and your router (Android 17 and later), to measure the distance to an access point, and to list Bluetooth devices.
 
 WHAT ANDROID DOES NOT ALLOW
 Android limits Wi-Fi scans to 4 every 2 minutes, does not report the noise level (so SNR is estimated), hides other devices' MAC addresses, so their makers and types are guessed from their names, and needs Wi-Fi RTT on both sides for a distance in meters. Works on Android 12L and later.

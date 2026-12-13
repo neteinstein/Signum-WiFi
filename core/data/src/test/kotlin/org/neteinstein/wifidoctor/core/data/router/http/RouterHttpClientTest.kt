@@ -27,7 +27,7 @@ class RouterHttpClientTest {
         assertEquals("page", response.bodyText)
         assertEquals(listOf(RouterConnect("192.168.1.1", 80, null)), sockets.connects)
         assertEquals(
-            "GET /index.html HTTP/1.1\r\nHost: 192.168.1.1\r\nUser-Agent: Mozilla/5.0 (Linux; Android) WiFiDoctor\r\n" +
+            "GET /index.html HTTP/1.1\r\nHost: 192.168.1.1\r\nUser-Agent: Mozilla/5.0 (Linux; Android) SignumWiFi\r\n" +
                 "Accept: */*\r\nConnection: keep-alive\r\nX-Requested-With: XMLHttpRequest\r\n\r\n",
             socket.requests.single(),
         )

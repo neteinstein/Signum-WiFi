@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------------------------------
-# WiFi Doctor – R8 configuration (release builds run R8 in full mode: shrink + optimize + obfuscate)
+# Signum Wi-Fi – R8 configuration (release builds run R8 in full mode: shrink + optimize + obfuscate)
 # Most libraries (Compose, Koin, Navigation 3, DataStore, kotlinx.serialization) ship their own
 # consumer rules; only app-specific rules belong here. Keep this file minimal: every -keep
 # weakens obfuscation and shrinking.

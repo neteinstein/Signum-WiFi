@@ -49,7 +49,7 @@ enum class RoamingFeature {
     FAST_TRANSITION,
 }
 
-/** The kind of a beacon's information element, for the ones WiFi Doctor knows how to read. */
+/** The kind of a beacon's information element, for the ones Signum Wi-Fi knows how to read. */
 enum class ElementKind {
     SSID,
     SUPPORTED_RATES,
