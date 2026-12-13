@@ -6,7 +6,7 @@
 
 # Signum Wi-Fi privacy policy
 
-_Last updated: 10 December 2026_
+_Last updated: 13 December 2026_
 
 Signum Wi-Fi ("the app") is an open-source Android app that scans the Wi-Fi networks around you and
 shows which radio frequencies they occupy. This policy explains what the app does with data. In
