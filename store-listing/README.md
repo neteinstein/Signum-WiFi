@@ -39,7 +39,7 @@ language.
 | What's new (this release) | `text/en-US/release_notes.txt` | 500 chars | 487 |
 
 Paste each file's contents verbatim into the matching field. The store title is
-**"Signum Wi-Fi: Network Improver"** (the brand "Signum Wi-Fi - Network Improver", with a colon
+**"Signum Wi-Fi: Network Analysis"** (the brand "Signum Wi-Fi - Network Analysis", with a colon
 because the dashed form is 31 characters); the app's own name on the device is the shorter
 "Signum Wi-Fi" (`app_name`), and Play allows the two to differ. The listing is US English
 (analyzer, neighbor, color, meters), unlike the app's British spelling in the README.

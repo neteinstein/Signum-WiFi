@@ -2,7 +2,7 @@
 
 <img src="docs/icon.svg" width="128" height="128" alt="Signum Wi-Fi icon">
 
-# Signum Wi-Fi - Network Improver
+# Signum Wi-Fi - Network Analysis
 
 **See who shares your Wi-Fi channels, what is connected to your network, and where your router is.**
 
