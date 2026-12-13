@@ -141,7 +141,7 @@ handling updates the published page and `privacy-policy/en-US.md` first (see `AG
 - **Contact email:** required by Play and shown on the listing. The app has none yet: use an
   address you are happy to publish (a group or alias rather than a personal inbox), and add it to
   the privacy policy's Contact section in the same change if you want it there too.
-- **Website:** `https://github.com/neteinstein/WiFi-Doctor`
+- **Website:** `https://github.com/neteinstein/Signum-WiFi`
 - **Privacy policy URL:** `https://www.pedrovicente.pt/privacy/wifi-doctor`
 - **Ads:** No, the app contains no ads.
 - **App access:** All functionality is available without special access (see

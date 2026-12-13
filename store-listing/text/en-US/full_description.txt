@@ -44,7 +44,7 @@ PRIVATE BY DESIGN
 • No account, no analytics, no ads, no crash reporting. Nothing about you leaves your phone
 • What the app sees stays in memory; only your settings, your networks and, if you ask, your encrypted router login are stored. Your floor plan picture is only displayed
 • The only traffic: the ping (to your router and 1.1.1.1, carrying no data), questions to devices on your network, and your router login
-• Open source: github.com/neteinstein/WiFi-Doctor
+• Open source: github.com/neteinstein/Signum-WiFi
 
 PERMISSIONS, EXPLAINED
 Precise location: Android only gives Wi-Fi scan results to apps allowed precise location, with the Location setting on. Signum Wi-Fi never reads your location. Nearby devices: asked only when you use them, to reach devices on your network and your router (Android 17 and later), to measure the distance to an access point, and to list Bluetooth devices.
