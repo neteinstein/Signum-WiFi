@@ -37,7 +37,6 @@ import org.neteinstein.wifidoctor.core.domain.usecase.SetDynamicColorUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.SetFloorPlanUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.SetNetworkOwnedUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.SetPingPausedUseCase
-import org.neteinstein.wifidoctor.core.domain.usecase.ValidateInternetUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.SetRouterPositionUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.SetThemeModeUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.SimulateRouterPlacementUseCase
@@ -45,6 +44,7 @@ import org.neteinstein.wifidoctor.core.domain.usecase.SuggestRouterSpotUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.TrackBluetoothDeviceUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.TrackSignalUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.UndoSurveyPointUseCase
+import org.neteinstein.wifidoctor.core.domain.usecase.ValidateInternetUseCase
 
 /** Use cases are stateless, so a new instance per injection is cheap and safe. */
 val domainModule = module {
