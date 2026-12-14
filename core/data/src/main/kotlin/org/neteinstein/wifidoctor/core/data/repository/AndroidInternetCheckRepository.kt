@@ -39,7 +39,7 @@ internal class AndroidInternetCheckRepository(private val context: Context, priv
     }
 
     private companion object {
-        const val CHECK_URL = "http://connectivitycheck.gstatic.com/generate_204"
+        const val CHECK_URL = "https://connectivitycheck.gstatic.com/generate_204"
         const val TIMEOUT_MILLIS = 5_000
     }
 }
