@@ -106,6 +106,10 @@
     <string name="dashboard_latency_no_reply">No reply</string>
     <string name="dashboard_tests_title">Go further</string>
     <string name="dashboard_tests_body">A full test measures download and upload speed, and how much your ping grows while the line is busy (bufferbloat), the usual cause of laggy calls and games.</string>
+    <string name="dashboard_validate_internet">Validate internet connectivity</string>
+    <string name="dashboard_validate_internet_checking">Checking…</string>
+    <string name="dashboard_validate_internet_ok">This network has internet access.</string>
+    <string name="dashboard_validate_internet_failed">No internet access on this network. It may need a sign-in page, or the uplink is down.</string>
     <string name="dashboard_speedtest">Speedtest</string>
     <string name="dashboard_bufferbloat_test">Bufferbloat test</string>
     <string name="dashboard_opens_externally">opens in another app</string>

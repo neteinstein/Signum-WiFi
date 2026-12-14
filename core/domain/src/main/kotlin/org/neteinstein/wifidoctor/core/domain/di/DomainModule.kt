@@ -37,6 +37,7 @@ import org.neteinstein.wifidoctor.core.domain.usecase.SetDynamicColorUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.SetFloorPlanUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.SetNetworkOwnedUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.SetPingPausedUseCase
+import org.neteinstein.wifidoctor.core.domain.usecase.ValidateInternetUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.SetRouterPositionUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.SetThemeModeUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.SimulateRouterPlacementUseCase
@@ -67,6 +68,7 @@ val domainModule = module {
     factoryOf(::GetOptimizationReportUseCase)
     factoryOf(::ObserveOptimizationReportUseCase)
     factoryOf(::ObserveLatencyUseCase)
+    factoryOf(::ValidateInternetUseCase)
     factoryOf(::TrackSignalUseCase)
     factoryOf(::ObserveTrackerScansUseCase)
     factoryOf(::ObserveRangingUseCase)
