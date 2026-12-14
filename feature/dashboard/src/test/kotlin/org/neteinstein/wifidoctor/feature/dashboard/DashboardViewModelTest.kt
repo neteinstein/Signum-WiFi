@@ -25,12 +25,14 @@ import org.neteinstein.wifidoctor.core.domain.usecase.ObserveUserPreferencesUseC
 import org.neteinstein.wifidoctor.core.domain.usecase.RequestScanUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.SetNetworkOwnedUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.SetPingPausedUseCase
+import org.neteinstein.wifidoctor.core.domain.usecase.ValidateInternetUseCase
 import org.neteinstein.wifidoctor.core.model.NetworkKey
 import org.neteinstein.wifidoctor.core.model.ScanRequestResult
 import org.neteinstein.wifidoctor.core.model.ScanStability
 import org.neteinstein.wifidoctor.core.model.UserPreferences
 import org.neteinstein.wifidoctor.core.model.WifiBand
 import org.neteinstein.wifidoctor.core.testing.FakeConnectionRepository
+import org.neteinstein.wifidoctor.core.testing.FakeInternetCheckRepository
 import org.neteinstein.wifidoctor.core.testing.FakeLatencyRepository
 import org.neteinstein.wifidoctor.core.testing.FakeOwnedNetworksRepository
 import org.neteinstein.wifidoctor.core.testing.FakeUserPreferencesRepository
@@ -54,6 +56,7 @@ class DashboardViewModelTest {
     private val latencyRepository = FakeLatencyRepository(
         mapOf("192.168.1.1" to listOf(3f, 5f), "10.0.0.1" to listOf(8f), ObserveLatencyUseCase.INTERNET_HOST to listOf(20f, null)),
     )
+    private val internetCheckRepository = FakeInternetCheckRepository()
     private val calculate = CalculateBandOccupancyUseCase()
 
     private val viewModel by lazy {
@@ -71,10 +74,24 @@ class DashboardViewModelTest {
             observeLatency = ObserveLatencyUseCase(latencyRepository),
             observeUserPreferences = ObserveUserPreferencesUseCase(preferencesRepository),
             setPingPaused = SetPingPausedUseCase(preferencesRepository),
+            validateInternet = ValidateInternetUseCase(internetCheckRepository),
         )
     }
 
     private fun TestScope.collectState() = collectInBackground(viewModel.uiState)
+
+    @Test
+    fun `validating internet reports whether the network reaches it`() = runTest {
+        collectState()
+        assertEquals(InternetCheck.IDLE, viewModel.uiState.value.internetCheck)
+
+        viewModel.validateInternet()
+        assertEquals(InternetCheck.REACHABLE, viewModel.uiState.value.internetCheck)
+
+        internetCheckRepository.hasInternet = false
+        viewModel.validateInternet()
+        assertEquals(InternetCheck.UNREACHABLE, viewModel.uiState.value.internetCheck)
+    }
 
     @Test
     fun `is loading until the first scan results arrive`() = runTest {

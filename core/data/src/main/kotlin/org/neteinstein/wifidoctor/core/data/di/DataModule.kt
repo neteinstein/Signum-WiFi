@@ -17,6 +17,7 @@ import org.neteinstein.wifidoctor.core.data.discovery.DefaultNetworkDevicesRepos
 import org.neteinstein.wifidoctor.core.data.discovery.LanDiscoveryDataSource
 import org.neteinstein.wifidoctor.core.data.mapper.ConnectionInfoMapper
 import org.neteinstein.wifidoctor.core.data.mapper.ScanResultMapper
+import org.neteinstein.wifidoctor.core.data.repository.AndroidInternetCheckRepository
 import org.neteinstein.wifidoctor.core.data.repository.DataStoreOwnedNetworksRepository
 import org.neteinstein.wifidoctor.core.data.repository.DataStoreUserPreferencesRepository
 import org.neteinstein.wifidoctor.core.data.repository.DefaultBluetoothRepository
@@ -37,6 +38,7 @@ import org.neteinstein.wifidoctor.core.data.source.WifiRangingDataSource
 import org.neteinstein.wifidoctor.core.data.source.WifiScanDataSource
 import org.neteinstein.wifidoctor.core.domain.repository.BluetoothRepository
 import org.neteinstein.wifidoctor.core.domain.repository.ConnectionRepository
+import org.neteinstein.wifidoctor.core.domain.repository.InternetCheckRepository
 import org.neteinstein.wifidoctor.core.domain.repository.LatencyRepository
 import org.neteinstein.wifidoctor.core.domain.repository.NetworkDevicesRepository
 import org.neteinstein.wifidoctor.core.domain.repository.OwnedNetworksRepository
@@ -77,6 +79,7 @@ val dataModule = module {
     single<ConnectionRepository> { DefaultConnectionRepository(get(), get(), get(ApplicationScope)) }
     single<UserPreferencesRepository> { DataStoreUserPreferencesRepository(get()) }
     single<OwnedNetworksRepository> { DataStoreOwnedNetworksRepository(get()) }
+    single<InternetCheckRepository> { AndroidInternetCheckRepository(androidContext(), get(IoDispatcher)) }
     single<LatencyRepository> { DefaultLatencyRepository(get(), get(IoDispatcher)) }
     single<LanDiscoveryDataSource> { AndroidLanDiscoveryDataSource(androidContext(), get(IoDispatcher)) }
     single<NetworkDevicesRepository> { DefaultNetworkDevicesRepository(get(), get(IoDispatcher)) }

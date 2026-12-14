@@ -32,6 +32,7 @@ import org.neteinstein.wifidoctor.core.domain.usecase.ObserveUserPreferencesUseC
 import org.neteinstein.wifidoctor.core.domain.usecase.RequestScanUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.SetNetworkOwnedUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.SetPingPausedUseCase
+import org.neteinstein.wifidoctor.core.domain.usecase.ValidateInternetUseCase
 import org.neteinstein.wifidoctor.core.model.LatencySnapshot
 import org.neteinstein.wifidoctor.core.model.NetworkKey
 import org.neteinstein.wifidoctor.core.model.ScanRequestResult
@@ -54,10 +55,12 @@ class DashboardViewModel(
     observeLatency: ObserveLatencyUseCase,
     observeUserPreferences: ObserveUserPreferencesUseCase,
     private val setPingPaused: SetPingPausedUseCase,
+    private val validateInternet: ValidateInternetUseCase,
 ) : ViewModel() {
     /** `null` until the user picks a band; until then we follow the connected network's band. */
     private val userSelectedBand = MutableStateFlow<WifiBand?>(null)
     private val spectrumView = MutableStateFlow(SpectrumView())
+    private val internetCheck = MutableStateFlow(InternetCheck.IDLE)
     private val messageChannel = Channel<DashboardMessage>(Channel.BUFFERED)
     private var autoScanJob: Job? = null
 
@@ -139,6 +142,7 @@ class DashboardViewModel(
         )
     }.combine(latency) { state, latency -> state.copy(latency = latency) }
         .combine(pingPaused) { state, paused -> state.copy(isPingPaused = paused) }
+        .combine(internetCheck) { state, check -> state.copy(internetCheck = check) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), DashboardUiState())
 
     /** Starts periodic scanning; call when the screen becomes visible. */
@@ -183,6 +187,15 @@ class DashboardViewModel(
     /** Stops or restarts the ping; remembered across app restarts. */
     fun setPingPaused(paused: Boolean) {
         viewModelScope.launch { setPingPaused.invoke(paused) }
+    }
+
+    /** Checks that the network the phone is on reaches the internet. */
+    fun validateInternet() {
+        if (internetCheck.value == InternetCheck.CHECKING) return
+        internetCheck.value = InternetCheck.CHECKING
+        viewModelScope.launch {
+            internetCheck.value = if (validateInternet.invoke()) InternetCheck.REACHABLE else InternetCheck.UNREACHABLE
+        }
     }
 
     /** One-tap "this is my network" for the connected network. */

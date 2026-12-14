@@ -44,6 +44,7 @@ import org.neteinstein.wifidoctor.core.domain.usecase.SuggestRouterSpotUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.TrackBluetoothDeviceUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.TrackSignalUseCase
 import org.neteinstein.wifidoctor.core.domain.usecase.UndoSurveyPointUseCase
+import org.neteinstein.wifidoctor.core.domain.usecase.ValidateInternetUseCase
 
 /** Use cases are stateless, so a new instance per injection is cheap and safe. */
 val domainModule = module {
@@ -67,6 +68,7 @@ val domainModule = module {
     factoryOf(::GetOptimizationReportUseCase)
     factoryOf(::ObserveOptimizationReportUseCase)
     factoryOf(::ObserveLatencyUseCase)
+    factoryOf(::ValidateInternetUseCase)
     factoryOf(::TrackSignalUseCase)
     factoryOf(::ObserveTrackerScansUseCase)
     factoryOf(::ObserveRangingUseCase)

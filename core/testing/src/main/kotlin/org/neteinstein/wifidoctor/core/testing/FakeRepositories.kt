@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.update
 import org.neteinstein.wifidoctor.core.domain.repository.BluetoothRepository
 import org.neteinstein.wifidoctor.core.domain.repository.ConnectionRepository
+import org.neteinstein.wifidoctor.core.domain.repository.InternetCheckRepository
 import org.neteinstein.wifidoctor.core.domain.repository.LatencyRepository
 import org.neteinstein.wifidoctor.core.domain.repository.NetworkDevicesRepository
 import org.neteinstein.wifidoctor.core.domain.repository.OwnedNetworksRepository
@@ -102,6 +103,17 @@ class FakeLatencyRepository(private val replies: Map<String, List<Float?>> = emp
     }
 
     override fun hasLocalNetworkAccess(): Boolean = localNetworkAccess
+}
+
+/** Answers every internet check with [hasInternet]. */
+class FakeInternetCheckRepository(var hasInternet: Boolean = true) : InternetCheckRepository {
+    var checks = 0
+        private set
+
+    override suspend fun hasInternetAccess(): Boolean {
+        checks++
+        return hasInternet
+    }
 }
 
 /** Reports [events] for any subnet, then completes. */

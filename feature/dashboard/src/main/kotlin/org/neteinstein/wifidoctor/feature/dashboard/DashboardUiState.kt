@@ -37,6 +37,8 @@ data class DashboardUiState(
     val latency: LatencySnapshot? = null,
     /** The user paused the ping: [latency] is frozen and nothing is sent. */
     val isPingPaused: Boolean = false,
+    /** Outcome of the "Validate internet connectivity" button. */
+    val internetCheck: InternetCheck = InternetCheck.IDLE,
 ) {
     val supportedBands: Set<WifiBand> get() = bands.filter { it.isSupported }.map { it.band }.toSet()
 
@@ -60,3 +62,6 @@ enum class DashboardMessage {
     PERMISSION_MISSING,
     LOCATION_DISABLED,
 }
+
+/** Where the "Validate internet connectivity" check stands. */
+enum class InternetCheck { IDLE, CHECKING, REACHABLE, UNREACHABLE }

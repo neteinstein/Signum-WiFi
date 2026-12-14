@@ -71,6 +71,7 @@ import org.neteinstein.wifidoctor.core.model.LatencyQuality
 import org.neteinstein.wifidoctor.core.model.LatencyReport
 import org.neteinstein.wifidoctor.core.model.LatencySnapshot
 import org.neteinstein.wifidoctor.core.model.LatencyTarget
+import org.neteinstein.wifidoctor.feature.dashboard.InternetCheck
 import org.neteinstein.wifidoctor.feature.dashboard.R
 
 /** Sparklines never zoom in further than this, so a steady 2 ms link does not look like a storm. */
@@ -91,6 +92,8 @@ internal fun LatencyCard(
     onOpenSpeedTest: () -> Unit,
     onOpenBufferbloatTest: () -> Unit,
     modifier: Modifier = Modifier,
+    internetCheck: InternetCheck = InternetCheck.IDLE,
+    onValidateInternet: () -> Unit = {},
     onAllowLocalNetwork: () -> Unit = {},
 ) {
     WifiDoctorCard(modifier = modifier) {
@@ -132,6 +135,8 @@ internal fun LatencyCard(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(12.dp))
+        ValidateInternetButton(check = internetCheck, onClick = onValidateInternet)
+        Spacer(Modifier.height(12.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             ExternalTestButton(
                 icon = Icons.Rounded.Speed,
@@ -144,6 +149,35 @@ internal fun LatencyCard(
                 label = stringResource(R.string.dashboard_bufferbloat_test),
                 onClick = onOpenBufferbloatTest,
             )
+        }
+    }
+}
+
+/** Checks that this network really reaches the internet, and says what it found underneath. */
+@Composable
+private fun ValidateInternetButton(check: InternetCheck, onClick: () -> Unit) {
+    val checking = check == InternetCheck.CHECKING
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        FilledTonalButton(onClick = onClick, enabled = !checking) {
+            Icon(Icons.Rounded.Public, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(if (checking) R.string.dashboard_validate_internet_checking else R.string.dashboard_validate_internet))
+        }
+        val colors = WifiDoctorTheme.extendedColors
+        when (check) {
+            InternetCheck.REACHABLE -> Text(
+                text = stringResource(R.string.dashboard_validate_internet_ok),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.congestionLow,
+            )
+
+            InternetCheck.UNREACHABLE -> Text(
+                text = stringResource(R.string.dashboard_validate_internet_failed),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.congestionSevere,
+            )
+
+            InternetCheck.IDLE, InternetCheck.CHECKING -> Unit
         }
     }
 }

@@ -12,6 +12,7 @@ import org.neteinstein.wifidoctor.core.model.UserPreferences
 import org.neteinstein.wifidoctor.core.model.WifiBand
 import org.neteinstein.wifidoctor.core.model.WifiScanState
 import org.neteinstein.wifidoctor.core.testing.FakeConnectionRepository
+import org.neteinstein.wifidoctor.core.testing.FakeInternetCheckRepository
 import org.neteinstein.wifidoctor.core.testing.FakeUserPreferencesRepository
 import org.neteinstein.wifidoctor.core.testing.FakeWifiScanRepository
 import org.neteinstein.wifidoctor.core.testing.testConnectedNetwork
@@ -111,5 +112,14 @@ class UseCasesTest {
             UserPreferences(themeMode = ThemeMode.DARK, useDynamicColor = true, autoScanEnabled = false, pingPaused = true),
             ObserveUserPreferencesUseCase(repository)().first(),
         )
+    }
+
+    @Test
+    fun `validate internet passes on the repository's answer`() = runTest {
+        val repository = FakeInternetCheckRepository(hasInternet = true)
+        assertEquals(true, ValidateInternetUseCase(repository)())
+
+        repository.hasInternet = false
+        assertEquals(false, ValidateInternetUseCase(repository)())
     }
 }
