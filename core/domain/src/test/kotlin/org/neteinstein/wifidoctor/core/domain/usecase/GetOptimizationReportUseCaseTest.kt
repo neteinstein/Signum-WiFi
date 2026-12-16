@@ -288,4 +288,42 @@ class GetOptimizationReportUseCaseTest {
         assertIs<OptimizationTip.ChangeChannel>(result.tips.first())
         assertTrue(result.networks.single().group.isHidden)
     }
+
+    @Test
+    fun `an ISP hotspot the router broadcasts moves with it, so it is not a reason to move`() {
+        val networks = listOf(
+            ap("a4:91:b1:10:20:30", "Home", 36, WifiBand.GHZ_5, ChannelWidth.MHZ_80, rssiDbm = -40, centerChannel = 42),
+            ap("a6:91:b1:10:20:31", "MEO WiFi", 36, WifiBand.GHZ_5, ChannelWidth.MHZ_80, rssiDbm = -40, centerChannel = 42),
+            ap("a4:91:b1:10:20:32", "Home-Guest", 36, WifiBand.GHZ_5, ChannelWidth.MHZ_80, rssiDbm = -41, centerChannel = 42),
+        )
+
+        assertTrue(report(networks, ownedSsids("Home")).moves.isEmpty())
+    }
+
+    @Test
+    fun `two of the user's SSIDs on one radio do not interfere with each other`() {
+        val networks = listOf(
+            ap("a4:91:b1:10:20:30", "Home", 6, rssiDbm = -40),
+            ap("a4:91:b1:10:20:31", "Home-IoT", 6, rssiDbm = -40),
+        )
+
+        assertTrue(report(networks, ownedSsids("Home", "Home-IoT")).moves.isEmpty())
+    }
+
+    @Test
+    fun `following a move never brings the tip back to where it came from`() {
+        fun home(ssid: String, bssid: String, channel: Int, center: Int) =
+            ap(bssid, ssid, channel, WifiBand.GHZ_5, ChannelWidth.MHZ_80, rssiDbm = -40, centerChannel = center)
+        val neighbours = listOf(
+            ap("10:00:00:00:00:01", "Neighbour 1", 36, WifiBand.GHZ_5, ChannelWidth.MHZ_80, rssiDbm = -55, centerChannel = 42),
+            ap("20:00:00:00:00:01", "Neighbour 2", 40, WifiBand.GHZ_5, ChannelWidth.MHZ_80, rssiDbm = -60, centerChannel = 42),
+        )
+        val before = listOf(home("Home", "a4:91:b1:10:20:30", 36, 42), home("MEO WiFi", "a6:91:b1:10:20:31", 36, 42)) + neighbours
+
+        val move = report(before, ownedSsids("Home")).single<OptimizationTip.ChangeChannel>()
+        assertEquals(149, move.suggestedChannel)
+
+        val after = listOf(home("Home", "a4:91:b1:10:20:30", 149, 155), home("MEO WiFi", "a6:91:b1:10:20:31", 149, 155)) + neighbours
+        assertTrue(report(after, ownedSsids("Home")).moves.isEmpty())
+    }
 }

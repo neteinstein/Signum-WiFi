@@ -164,4 +164,36 @@ class OptimizationModelTest {
         assertNull(connected(ssid = "", bssid = "ff:ff:ff:ff:ff:ff").networkKeyIn(networks))
         assertNull(connected(ssid = "Elsewhere", bssid = null).networkKeyIn(networks))
     }
+
+    @Test
+    fun `SSIDs one radio broadcasts share it, whatever the first octet`() {
+        val home = network("a4:91:b1:10:20:30", "Home")
+
+        assertTrue(home.sharesRadioWith(network("A4:91:B1:10:20:31", "Home-Guest")))
+        assertTrue(home.sharesRadioWith(network("a6:91:b1:10:20:30", "MEO WiFi")))
+        assertTrue(home.sharesRadioWith(network("a4:91:b1:10:20:2f", "Rolled over")))
+    }
+
+    @Test
+    fun `other access points, other channels and the same BSSID do not share a radio`() {
+        val home = network("a4:91:b1:10:20:30", "Home")
+
+        assertFalse(home.sharesRadioWith(home))
+        assertFalse(home.sharesRadioWith(network("a4:91:b1:10:20:31", "Guest", channel = 11)))
+        assertFalse(home.sharesRadioWith(network("a4:91:b1:10:20:31", "Guest", band = WifiBand.GHZ_5, channel = 36)))
+        assertFalse(home.sharesRadioWith(network("a4:91:b1:10:21:30", "Neighbour")))
+        assertFalse(home.sharesRadioWith(network("a4:91:b1:10:20:31", "Neighbour", rssiDbm = -70)))
+        assertFalse(home.sharesRadioWith(network("not-a-mac", "Odd")))
+        assertFalse(home.sharesRadioWith(network("a4:91:b1:10:20:zz", "Odd")))
+    }
+
+    @Test
+    fun `the user's radios include what their access points broadcast besides their own SSID`() {
+        val home = network("a4:91:b1:10:20:30", "Home")
+        val hotspot = network("a6:91:b1:10:20:31", "MEO WiFi")
+        val neighbour = network("10:20:30:40:50:60", "Neighbour")
+        val owned = OwnedNetworks(setOf(NetworkKey.Ssid("Home")))
+
+        assertEquals(listOf(home, hotspot), owned.radiosIn(listOf(home, hotspot, neighbour)))
+    }
 }

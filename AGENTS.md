@@ -84,6 +84,10 @@ Dependency rules (enforced by module dependencies, keep them that way):
   congestion of the quietest are ties, broken by a fixed order and never by which is ahead by a hair.
 - Only networks the user owns (`OwnedNetworks`, keyed by SSID, or BSSID when hidden) get suggestions;
   every other network is fixed interference. Keep that rule in `GetOptimizationReportUseCase`.
+- What moves with the user's access point is never interference to it: the other SSIDs its radio
+  broadcasts (guest network, ISP hotspot such as MEO WiFi; `sharesRadioWith`/`OwnedNetworks.radiosIn` in
+  `core:model`) and the access point itself when picking the best channel. Counting them makes every
+  channel look busy where the router is, so advice would send it away and then back again.
 - Repositories are interfaces in `core:domain` and implementations in `core:data`. They expose
   `Flow`/`StateFlow` for observable data and `suspend` functions for one-shot actions.
 - Inject a `TimeProvider` / dispatcher instead of calling `System.currentTimeMillis()` or hard-coding

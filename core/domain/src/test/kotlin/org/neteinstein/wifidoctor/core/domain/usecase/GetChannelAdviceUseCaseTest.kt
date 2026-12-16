@@ -48,4 +48,18 @@ class GetChannelAdviceUseCaseTest {
 
         assertNull(result.suggestedChannel)
     }
+
+    @Test
+    fun `other SSIDs of the connected radio do not count as interference`() {
+        val own = testNetwork(bssid = "a4:91:b1:10:20:30", channel = 6, rssiDbm = -30)
+        val siblings = listOf(
+            testNetwork(bssid = "a6:91:b1:10:20:31", ssid = "MEO WiFi", channel = 6, rssiDbm = -30),
+            testNetwork(bssid = "a4:91:b1:10:20:32", ssid = "Home-Guest", channel = 6, rssiDbm = -30),
+        )
+
+        val result = advice(testConnectedNetwork(bssid = "a4:91:b1:10:20:30", channel = 6), listOf(own) + siblings)!!
+
+        assertNull(result.suggestedChannel)
+        assertEquals(CongestionLevel.NONE, result.currentCongestion)
+    }
 }

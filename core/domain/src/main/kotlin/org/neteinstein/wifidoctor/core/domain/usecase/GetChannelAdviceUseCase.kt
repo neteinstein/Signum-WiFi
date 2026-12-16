@@ -4,6 +4,7 @@ import org.neteinstein.wifidoctor.core.model.CongestionLevel
 import org.neteinstein.wifidoctor.core.model.ConnectedNetwork
 import org.neteinstein.wifidoctor.core.model.WifiBand
 import org.neteinstein.wifidoctor.core.model.WifiNetwork
+import org.neteinstein.wifidoctor.core.model.sharesRadioWith
 
 /** Advice for the network the device is connected to: how busy its channel is and a better alternative. */
 data class ChannelAdvice(
@@ -18,8 +19,10 @@ class GetChannelAdviceUseCase(private val calculateBandOccupancy: CalculateBandO
     operator fun invoke(connected: ConnectedNetwork?, networks: List<WifiNetwork>): ChannelAdvice? {
         val band = connected?.band ?: return null
         val channel = connected.channel ?: return null
-        // Our own access point should not count as interference against itself.
-        val neighbours = networks.filterNot { connected.bssid != null && it.bssid.equals(connected.bssid, ignoreCase = true) }
+        // Our own access point should not count as interference against itself, nor the other SSIDs its
+        // radio broadcasts (a guest network, an ISP hotspot): they move with it.
+        val own = networks.filter { connected.bssid != null && it.bssid.equals(connected.bssid, ignoreCase = true) }
+        val neighbours = networks.filterNot { network -> network in own || own.any { it.sharesRadioWith(network) } }
         val occupancy = calculateBandOccupancy(band, neighbours)
         val current = occupancy.channels.firstOrNull { it.channel == channel }
         val currentCongestion = current?.congestion ?: 0f
