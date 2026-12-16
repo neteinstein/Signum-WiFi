@@ -38,7 +38,7 @@ roborazzi = "1.81.0"
 kover = "0.9.11"
 ktlint-gradle = "15.0.0"
 ktlint = "1.8.0"
-compose-rules = "0.6.10"
+compose-rules = "0.7.0"
 
 # Release
 playPublisher = "4.1.2"

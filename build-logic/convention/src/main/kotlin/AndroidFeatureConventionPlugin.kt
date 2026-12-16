@@ -49,6 +49,8 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
                 jvmArgs("--add-exports=java.base/jdk.internal.access=ALL-UNNAMED")
                 // A hung Robolectric test fails the build instead of running until the CI job's limit.
                 timeout.set(Duration.ofMinutes(15))
+                // Robolectric downloads its android-all jars itself: same mirror as the build, for the same reason.
+                systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2/")
             }
         }
     }
