@@ -16,6 +16,8 @@ import org.neteinstein.wifidoctor.core.model.WifiNetwork
 import org.neteinstein.wifidoctor.core.model.WifiSecurity
 import org.neteinstein.wifidoctor.core.model.WifiStandard
 import org.neteinstein.wifidoctor.core.model.networkKey
+import org.neteinstein.wifidoctor.core.model.radiosIn
+import org.neteinstein.wifidoctor.core.model.sharesRadioWith
 
 /**
  * Works out what the user could change on their own networks to get the most out of the spectrum.
@@ -23,8 +25,9 @@ import org.neteinstein.wifidoctor.core.model.networkKey
  * Only networks in [OwnedNetworks] are ever the subject of a tip. Every other network is a neighbour whose
  * settings are fixed, so it only counts as interference. The user's access points are planned together,
  * strongest first, and each one sees the others where they will be, so two of them are never sent to the
- * same channel. Access points of one network sharing a channel are a mesh doing so on purpose: they are
- * planned as one.
+ * same channel. Access points of one network sharing a channel are a mesh doing so on purpose, and the
+ * SSIDs one radio broadcasts (a guest network, an ISP hotspot, see [sharesRadioWith]) move together: either
+ * way they are planned as one, and never count as interference to each other.
  */
 class GetOptimizationReportUseCase {
     operator fun invoke(networks: List<WifiNetwork>, owned: OwnedNetworks, supportedBands: Set<WifiBand>): OptimizationReport {
@@ -50,11 +53,14 @@ class GetOptimizationReportUseCase {
     }
 
     private fun planBand(bandNetworks: List<WifiNetwork>, owned: OwnedNetworks): List<OptimizationTip.Move> {
-        val neighbours = bandNetworks.filterNot(owned::isOwned)
-        val systems = bandNetworks
+        val ownRadios = owned.radiosIn(bandNetworks)
+        val neighbours = bandNetworks.filterNot { it in ownRadios }
+        val systems = ownRadios
             .filter(owned::isOwned)
-            .groupBy { Triple(it.networkKey, it.channel, it.channelWidth) }
-            .values
+            .fold(emptyList<List<WifiNetwork>>()) { systems, radio ->
+                val (joined, apart) = systems.partition { system -> system.any { it.isPlannedWith(radio) } }
+                apart + listOf(joined.flatten() + radio)
+            }
             .map { radios -> radios.maxBy { it.rssiDbm } }
             .sortedByDescending { it.rssiDbm }
         // Where each of the user's access points will be: its current spectrum until a tip moves it.
@@ -66,6 +72,10 @@ class GetOptimizationReportUseCase {
             planRadio(radio, neighbours, otherOwned)?.also { placements[index] = listOf(it.suggestedRange) }
         }
     }
+
+    /** Whether the two radios move as one: a mesh on one channel, or SSIDs broadcast by one radio. */
+    private fun WifiNetwork.isPlannedWith(other: WifiNetwork): Boolean = sharesRadioWith(other) ||
+        (networkKey == other.networkKey && channel == other.channel && channelWidth == other.channelWidth)
 
     private fun planRadio(radio: WifiNetwork, neighbours: List<WifiNetwork>, otherOwned: List<WifiNetwork>): OptimizationTip.Move? {
         val interferers = neighbours + otherOwned

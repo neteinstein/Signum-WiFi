@@ -38,6 +38,7 @@ import org.neteinstein.wifidoctor.core.model.NetworkKey
 import org.neteinstein.wifidoctor.core.model.ScanRequestResult
 import org.neteinstein.wifidoctor.core.model.WifiBand
 import org.neteinstein.wifidoctor.core.model.networkKeyIn
+import org.neteinstein.wifidoctor.core.model.radiosIn
 import org.neteinstein.wifidoctor.core.ui.component.SpectrumLayer
 import org.neteinstein.wifidoctor.core.ui.component.SpectrumOverlays
 
@@ -104,9 +105,11 @@ class DashboardViewModel(
         // latest one alone: a single scan is noisy enough to change the advice every time it arrives.
         val steady = getSteadyScan(scan)
         val networks = steady.networks
+        // The user's own radios don't push the best channel away from where they already are.
+        val ownRadios = owned.radiosIn(networks)
         val bands = WifiBand.entries.map { band ->
             BandSummary(
-                occupancy = calculateBandOccupancy(band, networks),
+                occupancy = calculateBandOccupancy(band, networks, ownRadios),
                 isSupported = band in scan.supportedBands,
             )
         }

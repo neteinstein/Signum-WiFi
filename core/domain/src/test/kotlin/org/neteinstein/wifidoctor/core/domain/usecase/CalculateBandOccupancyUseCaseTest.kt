@@ -155,4 +155,18 @@ class CalculateBandOccupancyUseCaseTest {
         assertEquals(CongestionLevel.LOW, quiet.congestion)
         assertTrue(busy.congestion >= CongestionLevel.HIGH)
     }
+
+    @Test
+    fun `the user's own radios make a channel busy but do not push the recommendation away from it`() {
+        val own = testNetwork(bssid = "a4:91:b1:10:20:30", channel = 6, rssiDbm = -35)
+        val neighbours =
+            listOf(testNetwork(bssid = "n1", channel = 1, rssiDbm = -50), testNetwork(bssid = "n2", channel = 11, rssiDbm = -50))
+
+        val counted = calculate(WifiBand.GHZ_2_4, neighbours + own)
+        val ignored = calculate(WifiBand.GHZ_2_4, neighbours + own, ownRadios = listOf(own))
+
+        assertTrue(counted.recommendedChannel != 6)
+        assertEquals(6, ignored.recommendedChannel)
+        assertEquals(counted.channels, ignored.channels)
+    }
 }

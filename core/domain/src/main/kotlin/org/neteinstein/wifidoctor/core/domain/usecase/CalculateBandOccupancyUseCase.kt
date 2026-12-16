@@ -14,9 +14,13 @@ import org.neteinstein.wifidoctor.core.model.WifiNetwork
  *
  * Each network contributes interference to every 20 MHz channel it overlaps, weighted by the fraction
  * of the channel it covers and by its signal strength (see [Interference]).
+ *
+ * The user's own radios count towards how busy each channel looks, but not towards the recommended one:
+ * an access point is no reason to move away from where it stands, and counting it would send it to
+ * another channel and, once there, straight back.
  */
 class CalculateBandOccupancyUseCase {
-    operator fun invoke(band: WifiBand, allNetworks: List<WifiNetwork>): BandOccupancy {
+    operator fun invoke(band: WifiBand, allNetworks: List<WifiNetwork>, ownRadios: List<WifiNetwork> = emptyList()): BandOccupancy {
         val networks = allNetworks.filter { it.band == band }
         if (networks.isEmpty()) return BandOccupancy.empty(band)
 
@@ -28,6 +32,13 @@ class CalculateBandOccupancyUseCase {
         val occupiedMhz = segments.sumOf { it.range.widthMhz }
 
         val candidates = channels.filter { it.isRecommendable }
+        val ownBssids = ownRadios.mapTo(hashSetOf()) { it.bssid.lowercase() }
+        val others = networks.filterNot { it.bssid.lowercase() in ownBssids }
+        val recommendationCandidates = if (others.size == networks.size) {
+            candidates
+        } else {
+            candidates.map { channelOccupancy(it.channel, band, others, isRecommendable = true) }
+        }
         val averageCandidateCongestion = candidates.map { it.congestion }.average().toFloat()
 
         return BandOccupancy(
@@ -37,7 +48,7 @@ class CalculateBandOccupancyUseCase {
             occupiedSegments = segments,
             occupiedFraction = (occupiedMhz.toFloat() / band.spectrum.widthMhz).coerceIn(0f, 1f),
             congestion = CongestionLevel.fromScore(averageCandidateCongestion).coerceAtLeast(CongestionLevel.LOW),
-            recommendedChannel = recommendChannel(candidates, band),
+            recommendedChannel = recommendChannel(recommendationCandidates, band),
             busiestChannel = channels.filter { it.networkCount > 0 }.maxByOrNull { it.congestion }?.channel,
         )
     }
