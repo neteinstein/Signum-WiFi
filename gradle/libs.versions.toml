@@ -12,7 +12,7 @@ minSdk = "32"
 
 # AndroidX
 androidx-activity = "1.13.0"
-androidx-core = "1.19.1"
+androidx-core = "1.20.0"
 androidx-core-splashscreen = "1.2.0"
 androidx-datastore = "1.3.0"
 androidx-lifecycle = "2.11.1"
